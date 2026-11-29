@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login - Misplaced Wealth | Oluyomi Abayomi E.O.</title>
+<style>body{margin:0;background:#07120e;color:#fff;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh}
+.box{background:#122a22;padding:24px;border-radius:16px;width:100%;max-width:380px;border:1px solid #2a6b52}
+input{width:100%;padding:10px;margin:8px 0;border-radius:10px;border:1px solid #2a6b52;background:#0a1f18;color:#fff}
+button{width:100%;padding:12px;background:#22c55e;border:0;border-radius:10px;font-weight:800;cursor:pointer}
+small{opacity:.7}</style></head>
+<body>
+<div class="box">
+<h2 style="margin:0">MISPLACED WEALTH</h2>
+<p style="font-size:13px;opacity:.8">Energy Ring Dashboard<br>By Oluyomi Abayomi E.O.</p>
+<label>Username</label><input id="u" placeholder="e.g. oluyomi" value="oluyomi">
+<label>Password</label><input id="p" type="password" placeholder="Enter password" value="misplaced2026">
+<button onclick="login()">Login to Dashboard</button>
+<p id="msg" style="font-size:13px"></p>
+<p><small>Demo Login:<br>User: <b>oluyomi</b> / Pass: <b>misplaced2026</b></small></p>
+</div>
+<script>
+function login(){
+  const u=document.getElementById('u').value;
+  const p=document.getElementById('p').value;
+  if(u==='oluyomi' && p==='misplaced2026'){
+    localStorage.setItem('mw_user', u);
+    localStorage.setItem('mw_author', 'Oluyomi Abayomi E.O.');
+    window.location.href='index.html';
+  } else {
+    document.getElementById('msg').textContent='Wrong login. Try oluyomi / misplaced2026';
+  }
+}
+</script>
+</body></html>
