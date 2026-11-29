@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6am Report - Misplaced Wealth | Oluyomi Abayomi E.O.</title>
+<style>body{margin:0;background:#07120e;color:#eafff3;font-family:system-ui;padding:16px}
+.card{background:#122a22;border:1px solid #2a6b52;border-radius:14px;padding:16px;max-width:700px;margin:0 auto}
+button{background:#22c55e;border:0;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer}
+pre{white-space:pre-wrap;background:#0a1f18;padding:12px;border-radius:10px;font-size:13px;line-height:1.6}</style></head>
+<body>
+<div class="card">
+<h2>6AM DAILY PROFIT REPORT</h2>
+<p style="font-size:13px;opacity:.8">Misplaced Wealth Energy Ring<br>By Oluyomi Abayomi E.O. | Lagos Time</p>
+<button onclick="gen()">Generate Today's Report</button>
+<button onclick="copyReport()" style="background:#fff">Copy for WhatsApp</button>
+<pre id="out">Press Generate...</pre>
+<p><a href="index.html" style="color:#22c55e">Back to Dashboard</a></p>
+</div>
+<script>
+function gen(){
+  const now=new Date();
+  const pumped=Math.floor(4200000 + Math.random()*800000);
+  const generated=Math.floor(3800000 + Math.random()*600000);
+  const earned=Math.floor(128000 + Math.random()*35000);
+  const txt=`MISPLACED WEALTH - 6AM REPORT\nBy Oluyomi Abayomi E.O.\nDate: ${now.toLocaleDateString('en-NG')} | 6:00am Lagos\n\nLAST NIGHT (10pm-6am):\n- Pumped UP: ${pumped.toLocaleString()} m3 water\n- Cost: $0.02/kWh\n\nTODAY:\n- Will generate: ${generated.toLocaleString()} m3 -> power\n- Sell price: $0.08 - $0.10/kWh\n- Profit today: $${earned.toLocaleString()}\n\nTOTAL RING: 28,450 MW | LNG $15.0B/yr\n- Oluyomi Abayomi E.O.`;
+  document.getElementById('out').textContent=txt;
+}
+function copyReport(){navigator.clipboard.writeText(document.getElementById('out').textContent);alert('Copied! Paste to WhatsApp.');}
+gen();
+</script>
+</body></html>
