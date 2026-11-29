@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misplaced Wealth Dashboard - Oluyomi Abayomi E.O.</title>
+<style>
+  *{box-sizing:border-box;font-family:system-ui,Arial,sans-serif}
+  body{margin:0;background:#07120e;color:#eafff3}
+  header{padding:16px 20px;background:#0b6e4f;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  header h1{margin:0;font-size:20px}
+  .pill{background:#fff;color:#0b6e4f;padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px}
+  .wrap{padding:16px;display:grid;gap:14px;max-width:1200px;margin:0 auto}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .card{background:#122a22;border:1px solid #1e4d3a;border-radius:14px;padding:14px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .hub{background:#122a22;border:1px solid #2a6b52;border-radius:14px;padding:14px}
+  .badge{padding:5px 9px;border-radius:999px;font-size:12px;font-weight:800}
+  .pump{background:#facc15;color:#111}.gen{background:#22c55e;color:#111}.hold{background:#94a3b8;color:#111}
+  .bar{height:10px;background:#0a1f18;border-radius:999px;overflow:hidden;margin:8px 0}.fill{height:100%;background:#22c55e}
+  .row{display:flex;justify-content:space-between;font-size:13px;margin:4px 0}
+  button{background:#22c55e;border:0;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer}
+  button.secondary{background:#fff;color:#111}
+  input,select{background:#0a1f18;border:1px solid #2a6b52;color:#fff;padding:8px;border-radius:8px;width:100%}
+  table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;text-align:left;border-bottom:1px solid #1e4d3a}
+  @media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>MISPLACED WEALTH ENERGY RING</h1><p style="font-size:13px">By Oluyomi Abayomi E.O. | Water Only | Sell All Gas | Auto Hygro Pump</p></div>
+  <div style="font-size:12px;text-align:right">By Oluyomi Abayomi E.O.<br><a href="report.html" style="color:#fff;font-weight:700">View 6am Report →</a> | <a href="login.html" style="color:#fff" onclick="localStorage.clear()">Logout</a><br><span class="pill" id="clock">--:--</span> <span class="pill" id="modePill">AUTO: ON</span></div>
+</header>
+<div class="wrap">
+  <div class="kpis">
+    <div class="card"><small>Total Power Now</small><h2 id="kpiPower">0 MW</h2><p>Target: 33,000 MW</p></div>
+    <div class="card"><small>Water Stored</small><h2 id="kpiWater">0 m3</h2><p>Canals + reservoirs</p></div>
+    <div class="card"><small>Today Profit</small><h2 id="kpiProfit">$0</h2><p>Buy $0.02, sell $0.08</p></div>
+    <div class="card"><small>LNG Sold</small><h2>$15.0B / yr</h2><p>Gas = funding, not fuel</p></div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><b>Control</b><div style="display:flex;gap:8px"><button onclick="toggleAuto()">Toggle AUTO / MANUAL</button><button class="secondary" onclick="simulateNight()">Simulate Night Pump (10pm)</button><button class="secondary" onclick="simulateDay()">Simulate Day Generate (7am)</button></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px"><div><label>Grid Price $/kWh</label><input id="price" type="number" step="0.01" value="0.015"></div><div><label>Rain Forecast</label><select id="rain"><option value="no">No Rain</option><option value="yes">Rain Coming</option></select></div><div><label>Mode</label><input id="modeText" value="AUTO" readonly></div></div>
+    <p id="log" style="font-size:13px;background:#0a1f18;padding:10px;border-radius:10px">System ready. By Oluyomi Abayomi E.O.</p>
+  </div>
+  <div class="grid" id="hubs"></div>
+  <div class="card"><h3>Economic Effect By State</h3><table><tr><th>State</th><th>Power</th><th>GDP / Yr</th><th>Jobs</th><th>Status</th></tr><tbody id="stateTable"></tbody></table></div>
+</div>
+<script>
+if(!localStorage.getItem('mw_user')){window.location.href='login.html';}
+const hubs=[
+  {name:"Mambilla - Taraba", mw:3050, state:"Taraba", gdp:6.5, jobs:350000, level:78, type:"Pelton + Francis"},
+  {name:"Makurdi - Benue", mw:1650, state:"Benue", gdp:5.0, jobs:400000, level:64, type:"Kaplan"},
+  {name:"Lokoja - Kogi", mw:1500, state:"Kogi", gdp:7.0, jobs:300000, level:71, type:"Kaplan"},
+  {name:"Kainji - Niger", mw:3338, state:"Niger", gdp:6.0, jobs:450000, level:82, type:"Francis Rehab"},
+  {name:"Ikom - Cross River", mw:730, state:"Cross River", gdp:2.5, jobs:150000, level:58, type:"Francis"},
+  {name:"Gurara - Abuja", mw:360, state:"FCT", gdp:8.0, jobs:200000, level:66, type:"Francis"},
+  {name:"Jos Plateau - Pumped", mw:5000, state:"Plateau", gdp:4.5, jobs:250000, level:88, type:"Reversible Francis"},
+  {name:"Kano - Dadin Kowa", mw:1000, state:"Kano", gdp:6.0, jobs:500000, level:45, type:"Kaplan"},
+  {name:"Sokoto - Goronyo", mw:800, state:"Sokoto", gdp:2.0, jobs:250000, level:52, type:"Kaplan"},
+  {name:"Bonny - Rivers LNG", mw:0, state:"Rivers", gdp:9.0, jobs:200000, level:95, type:"LNG Export"},
+];
+let auto=true, profit=0;
+function decide(hub, price, rain){
+  if(!auto) return {mode:"MANUAL", action:"Waiting"};
+  if(rain==="yes" && hub.level>70) return {mode:"HOLD", action:"Rain coming, hold"};
+  if(price < 0.02 && hub.level < 92) return {mode:"PUMP", action:"Cheap power, pump UP"};
+  if(price > 0.06 || hub.level > 90) return {mode:"GENERATE", action:"Expensive, drop water, sell"};
+  return {mode:"HOLD", action:"Price mid, hold"};
+}
+function render(){
+  const price=parseFloat(document.getElementById("price").value||0.02);
+  const rain=document.getElementById("rain").value;
+  const el=document.getElementById("hubs"); el.innerHTML=""; let totalPower=0, totalWater=0;
+  hubs.forEach(h=>{
+    const d=decide(h,price,rain);
+    if(d.mode==="PUMP") h.level=Math.min(95,h.level+1.2);
+    if(d.mode==="GENERATE") h.level=Math.max(25,h.level-0.8);
+    const powerNow=d.mode==="GENERATE"?h.mw:(d.mode==="PUMP"?-Math.round(h.mw*0.4):Math.round(h.mw*0.3));
+    totalPower+=Math.max(0,powerNow); totalWater+=Math.round(h.level*1200000);
+    if(d.mode==="PUMP") profit+=12; if(d.mode==="GENERATE") profit+=28;
+    const c=d.mode==="PUMP"?"pump":d.mode==="GENERATE"?"gen":"hold";
+    el.innerHTML+=`<div class="hub"><div style="display:flex;justify-content:space-between"><b>${h.name}</b><span class="badge ${c}">${d.mode}</span></div><p style="font-size:12px;opacity:.8">${h.type} | ${h.state}</p><div class="row"><span>Power Now</span><b>${powerNow} MW</b></div><div class="row"><span>Capacity</span><b>${h.mw} MW</b></div><div class="row"><span>Reservoir</span><b>${h.level.toFixed(0)}%</b></div><div class="bar"><div class="fill" style="width:${h.level}%"></div></div><div style="font-size:12px;background:#0a1f18;padding:8px;border-radius:8px">AUTO: ${d.action}</div></div>`;
+  });
+  document.getElementById("kpiPower").textContent=totalPower.toLocaleString()+" MW";
+  document.getElementById("kpiWater").textContent=totalWater.toLocaleString()+" m3";
+  document.getElementById("kpiProfit").textContent="$"+Math.round(profit).toLocaleString();
+  document.getElementById("stateTable").innerHTML=hubs.map(h=>`<tr><td>${h.state} - ${h.name}</td><td>${h.mw} MW</td><td>$${h.gdp}B</td><td>${h.jobs.toLocaleString()}</td><td>${h.level>70?"Generating":"Pumping"}</td></tr>`).join("");
+}
+function toggleAuto(){auto=!auto;document.getElementById("modeText").value=auto?"AUTO":"MANUAL";document.getElementById("modePill").textContent=auto?"AUTO: ON":"AUTO: OFF";render();}
+function simulateNight(){document.getElementById("price").value=0.015;document.getElementById("log").textContent="Night: 10pm, $0.015, pumping UP.";render();}
+function simulateDay(){document.getElementById("price").value=0.085;document.getElementById("log").textContent="Day: 7am, $0.085, generating.";render();}
+setInterval(()=>{document.getElementById("clock").textContent=new Date().toLocaleTimeString("en-NG",{timeZone:"Africa/Lagos"})+" Lagos";render();},3000);
+render();
+</script>
+</body>
+</html>
